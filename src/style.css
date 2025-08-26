@@ -1,0 +1,168 @@
+@import url("https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&display=swap");
+
+body {
+  background-color: #ff6f61;
+  font-family: "El Messiri", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: lighter;
+  font-size: larger;
+}
+
+/* for the tasks categories (done, ongoing, all) */
+.orangeOutlinedButton {
+  background-color: #ede8e8;
+  color: #ff6f61;
+  padding: 10px; /* theme.spacing(2) is usually 8px * 2 */
+  text-align: center;
+  border: 3px solid #ff6f61;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: "El Messiri", sans-serif;
+  margin: 0.5rem;
+}
+
+.orangeOutlinedButton:hover,
+.orangeOutlinedButton:active,
+.orangeOutlinedButton.active-filter {
+  background-color: #ff6f61;
+  color: #ede8e8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}
+
+.blueOutlinedButton {
+  background-color: #ede8e8;
+  color: #282c34;
+  padding: 10px; /* theme.spacing(2) is usually 8px * 2 */
+  text-align: center;
+  border: 3px solid #282c34;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: "El Messiri", sans-serif;
+  margin: 0.5rem;
+}
+
+.blueOutlinedButton:hover {
+  background-color: #282c34;
+  color: #ede8e8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}
+/* for tasks card */
+.tasksCard {
+  background-color: #ede8e8;
+  width: 50%;
+  text-align: center;
+  border: 4px solid #282c34;
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  max-height: 90vh;
+  /* overflow: scroll; */
+}
+
+.singleTask {
+  display: flex;
+  flex-direction: column;
+  padding: 2%;
+  padding-top: 2%;
+  align-items: center;
+  width: 75%;
+  margin: 0.5rem;
+  border: 2px solid;
+  border-radius: 20px;
+  background-color: #282c34;
+  color: #ede8e8;
+}
+
+.taskContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.editSection {
+  margin-top: 1rem;
+  width: 100%;
+  text-align: center;
+}
+.editSection button {
+  margin-top: 1.5rem;
+}
+
+.singleTask:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  border-color: #282c34;
+  transform: scale(1.01);
+  transition: all 0.2s ease;
+}
+
+.taskIcon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #282c34;
+  font-size: 2rem !important;
+  background-color: #ede8e8;
+  padding: 8px; /* theme.spacing(2) is usually 8px * 2 */
+  text-align: center;
+  border: 2px solid #282c34;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.taskIcon:hover {
+  background-color: #ff6f61 !important;
+  border-color: #ff6f61 !important;
+  color: #ede8e8 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}
+
+.DeleteIcon {
+  color: red;
+  border-color: red;
+  background-color: #ede8e8;
+}
+
+.AddIcon {
+  background-color: #ff6f61;
+  border-color: #ff6f61;
+  color: #ede8e8;
+  display: flex;
+  align-items: center;
+  font-size: 3rem !important;
+  padding: 8px; /* theme.spacing(2) is usually 8px * 2 */
+  text-align: center;
+  border: 2px solid #ff6f61;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.AddIcon:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}
+
+.newTaskInput {
+  border: 2px solid #282c34;
+  border-radius: 20px;
+  background-color: #ede8e8;
+  color: #282c34;
+  width: 70%;
+  height: 2rem;
+  text-align: right;
+  font-size: 1rem;
+  font-weight: bold;
+  font-family: "El Messiri", sans-serif;
+  padding: 0.5rem;
+}
+
+.newTaskInput:focus {
+  transform: scale(1.01);
+  transition: all 0.2s ease;
+}
