@@ -4,14 +4,14 @@ import SingleTask from "./SingleTask";
 import AddIcon from "@mui/icons-material/Add";
 import { useState, useContext, useEffect, useMemo } from "react";
 import { TaskContext } from "./Contexts/TaskContext";
-import { SnackbarContext } from "./Contexts/SnackbarContext";
+import { useSnackbar } from "./Contexts/SnackbarContext";
 import { v4 as uuidv4 } from "uuid";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 
 export default function TodoCard() {
   const { tasks, setTasks } = useContext(TaskContext);
-  const { handleShowSnackbar } = useContext(SnackbarContext);
+  const { handleShowSnackbar } = useSnackbar();
   const [newTaskName, setNewTaskName] = useState("");
   const [activeFilter, setActiveFilter] = useState("الكل"); // Track active filter
 
@@ -179,29 +179,6 @@ export default function TodoCard() {
         </div>
         {/* ==//Add a new task//== */}
       </div>
-
-      {/* ==Snackbar== */}
-      {/* <Snackbar
-        open={stateSnackbar.open}
-        onClose={handleCloseSnackbar}
-        slots={{ transition: stateSnackbar.Transition }}
-        message={stateSnackbar.message}
-        key={stateSnackbar.message}
-        autoHideDuration={3000}
-        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
-        sx={{
-          "& .MuiSnackbarContent-root": {
-            backgroundColor: "green",
-            color: "white",
-            fontSize: "1rem",
-            fontWeight: "bold",
-            textAlign: "right !important",
-            borderRadius: "1rem",
-            width: "5rem",
-          },
-        }}
-      /> */}
-      {/* ==//Snackbar//== */}
 
       {/* ==Delete dialog== */}
       <Dialog

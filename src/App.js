@@ -3,9 +3,7 @@ import TodoCard from "./TodoCard";
 import "./style.css";
 import { TaskContext } from "./Contexts/TaskContext";
 import { useState } from "react";
-import SnackbarComponent from "./SnackbarComponent";
-import Fade from "@mui/material/Fade";
-import { SnackbarContext } from "./Contexts/SnackbarContext";
+import { SnackbarProvider } from "./Contexts/SnackbarContext";
 
 function App() {
   const initialTasks = [
@@ -16,32 +14,10 @@ function App() {
     },
   ];
   const [tasks, setTasks] = useState(initialTasks);
-  const [stateSnackbar, setStateSnackbar] = useState({
-    open: false,
-    Transition: Fade,
-    message: "",
-  });
-
-  function handleShowSnackbar(message) {
-    setStateSnackbar({
-      open: true,
-      message: message,
-    });
-    setTimeout(() => {
-      setStateSnackbar({
-        open: false,
-        message: "",
-      });
-    }, 3000);
-  }
 
   return (
     <>
-      <SnackbarContext.Provider value={{ handleShowSnackbar }}>
-        <SnackbarComponent
-          open={stateSnackbar.open}
-          message={stateSnackbar.message}
-        />
+      <SnackbarProvider>
         <div
           style={{
             display: "flex",
@@ -55,7 +31,7 @@ function App() {
             <TodoCard />
           </TaskContext.Provider>
         </div>
-      </SnackbarContext.Provider>
+      </SnackbarProvider>
       {/* <Routes>
         <Route
           path="/"

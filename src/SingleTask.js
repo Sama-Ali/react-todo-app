@@ -1,13 +1,12 @@
 import "./style.css";
-import CheckIcon from "@mui/icons-material/Check";
-import ModeEditIcon from "@mui/icons-material/ModeEdit";
 import DeleteIcon from "@mui/icons-material/Delete";
+import EditIcon from "@mui/icons-material/Edit";
+import CheckIcon from "@mui/icons-material/Check";
 import * as React from "react";
 import Stack from "@mui/material/Stack";
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { TaskContext } from "./Contexts/TaskContext";
-import { SnackbarContext } from "./Contexts/SnackbarContext";
-import { useContext } from "react";
+import { useSnackbar } from "./Contexts/SnackbarContext";
 
 export default function SingleTask({
   taskId,
@@ -16,7 +15,7 @@ export default function SingleTask({
   onDelete,
 }) {
   const { tasks, setTasks } = useContext(TaskContext);
-  const { handleShowSnackbar } = useContext(SnackbarContext);
+  const { handleShowSnackbar } = useSnackbar();
   // ========================= Task status =========================
   const toggleTaskStatus = (taskId) => {
     const updatedTasks = tasks.map((task) =>
@@ -64,7 +63,7 @@ export default function SingleTask({
                 className="taskIcon DeleteIcon"
                 onClick={() => onDelete(taskId)}
               />
-              <ModeEditIcon
+              <EditIcon
                 className="taskIcon"
                 style={{
                   color: showEdit ? "ede8e8" : "282c34",
