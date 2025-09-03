@@ -5,7 +5,7 @@ import CheckIcon from "@mui/icons-material/Check";
 import * as React from "react";
 import Stack from "@mui/material/Stack";
 import { useState, useContext } from "react";
-import { TaskContext } from "./Contexts/TaskContext";
+import { useTodo } from "./Contexts/TodoContext";
 import { useSnackbar } from "./Contexts/SnackbarContext";
 
 export default function SingleTask({
@@ -14,16 +14,11 @@ export default function SingleTask({
   isDone = false,
   onDelete,
 }) {
-  const { tasks, setTasks } = useContext(TaskContext);
+  const { tasks, dispatch } = useTodo();
   const { handleShowSnackbar } = useSnackbar();
   // ========================= Task status =========================
   const toggleTaskStatus = (taskId) => {
-    const updatedTasks = tasks.map((task) =>
-      task.id === taskId ? { ...task, isDone: !task.isDone } : task
-    );
-    setTasks(updatedTasks);
-
-    localStorage.setItem("tasks", JSON.stringify(updatedTasks));
+    dispatch({ type: "toggleTodo", payload: { taskId } });
   };
   // =========================// Task status //=========================
 
@@ -32,12 +27,8 @@ export default function SingleTask({
   const [showEdit, setShowEdit] = useState(false);
 
   const editTask = (taskId, taskNameEditing) => {
+    dispatch({ type: "editTodo", payload: { taskId, taskNameEditing } });
     setShowEdit(!showEdit);
-    const updatedTasks = tasks.map((task) =>
-      task.id === taskId ? { ...task, name: taskNameEditing } : task
-    );
-    setTasks(updatedTasks);
-    localStorage.setItem("tasks", JSON.stringify(updatedTasks));
 
     // Show success message
     handleShowSnackbar("تم تعديل المهمة");

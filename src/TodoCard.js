@@ -2,21 +2,22 @@ import Stack from "@mui/material/Stack";
 import "./style.css";
 import SingleTask from "./SingleTask";
 import AddIcon from "@mui/icons-material/Add";
-import { useState, useContext, useEffect, useMemo } from "react";
-import { TaskContext } from "./Contexts/TaskContext";
+import { useState, useEffect, useMemo } from "react";
+import { useTodo } from "./Contexts/TodoContext";
 import { useSnackbar } from "./Contexts/SnackbarContext";
-import { v4 as uuidv4 } from "uuid";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 
 export default function TodoCard() {
-  const { tasks, setTasks } = useContext(TaskContext);
+  const { tasks, dispatch } = useTodo();
   const { handleShowSnackbar } = useSnackbar();
   const [newTaskName, setNewTaskName] = useState("");
   const [activeFilter, setActiveFilter] = useState("الكل"); // Track active filter
 
   // ==Filter tasks based on selected category==
   const filteredTasks = useMemo(() => {
+    if (!tasks || !Array.isArray(tasks)) return [];
+
     switch (activeFilter) {
       case "المؤجل": // Waiting
         return tasks.filter((task) => !task.isDone);
@@ -36,28 +37,18 @@ export default function TodoCard() {
   // ==Add a new task==
   const addTask = () => {
     if (newTaskName.trim()) {
-      // save the tasks array using variable to be used in localStorage
-      const updatedTaks = [
-        ...tasks,
-        { id: uuidv4(), name: newTaskName, isDone: false },
-      ];
-      setTasks(updatedTaks);
+      dispatch({ type: "addTodo", payload: { newTaskName } });
       setNewTaskName(""); // Clear input after adding
 
       // Show success message
       handleShowSnackbar("تم إضافة المهمة بنجاح");
-
-      localStorage.setItem("tasks", JSON.stringify(updatedTaks));
     }
   };
   // ==//Add a new task//==
 
   // ==Get the tasks from localStorage==
   useEffect(() => {
-    const savedTasks = JSON.parse(localStorage.getItem("tasks"));
-    if (savedTasks) {
-      setTasks(savedTasks);
-    }
+    dispatch({ type: "getTodos" });
   }, []);
   // ==//Get the tasks from localStorage//==
 
@@ -72,9 +63,7 @@ export default function TodoCard() {
   };
 
   const handleConfirmDelete = () => {
-    const updatedTasks = tasks.filter((task) => task.id !== taskToDelete);
-    setTasks(updatedTasks);
-    localStorage.setItem("tasks", JSON.stringify(updatedTasks));
+    dispatch({ type: "deleteTodo", payload: { taskToDelete } });
     setShowDeleteConfirm(false);
     setTaskToDelete(null);
 

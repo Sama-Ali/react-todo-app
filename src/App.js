@@ -1,19 +1,11 @@
 import "./App.css";
 import TodoCard from "./TodoCard";
 import "./style.css";
-import { TaskContext } from "./Contexts/TaskContext";
-import { useState } from "react";
+import { TodoProvider } from "./Contexts/TodoContext";
 import { SnackbarProvider } from "./Contexts/SnackbarContext";
 
 function App() {
-  const initialTasks = [
-    {
-      id: "-",
-      name: "-",
-      isDone: false,
-    },
-  ];
-  const [tasks, setTasks] = useState(initialTasks);
+  // const seState(initialTasks);
 
   return (
     <>
@@ -27,9 +19,9 @@ function App() {
             padding: "20px",
           }}
         >
-          <TaskContext.Provider value={{ tasks, setTasks }}>
+          <TodoProvider>
             <TodoCard />
-          </TaskContext.Provider>
+          </TodoProvider>
         </div>
       </SnackbarProvider>
       {/* <Routes>
