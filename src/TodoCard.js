@@ -87,9 +87,15 @@ export default function TodoCard() {
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
+            padding: "0 1rem",
           }}
+          className="filter-container"
         >
-          <Stack direction="row" spacing={4}>
+          <Stack
+            direction={{ xs: "column", md: "row" }}
+            spacing={{ xs: 1, md: 4 }}
+            sx={{ width: { xs: "100%", md: "auto" } }}
+          >
             <h4
               className={`orangeOutlinedButton ${
                 activeFilter === "المؤجل" ? "active-filter" : ""
@@ -180,7 +186,9 @@ export default function TodoCard() {
             borderRadius: "20px",
             boxShadow: "0 4px 20px rgba(0, 0, 0, 0.3)",
             fontFamily: '"El Messiri", sans-serif',
-            minWidth: "400px",
+            minWidth: { xs: "300px", sm: "400px" },
+            maxWidth: { xs: "90vw", sm: "500px" },
+            margin: { xs: "1rem", sm: "auto" },
           },
         }}
       >

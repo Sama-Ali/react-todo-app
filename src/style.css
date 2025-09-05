@@ -6,6 +6,22 @@ body {
   font-optical-sizing: auto;
   font-weight: lighter;
   font-size: larger;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Responsive body */
+@media (max-width: 768px) {
+  body {
+    font-size: medium;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: small;
+  }
 }
 
 /* for the tasks categories (done, ongoing, all) */
@@ -19,6 +35,41 @@ body {
   cursor: pointer;
   font-family: "El Messiri", sans-serif;
   margin: 0.5rem;
+  min-width: 80px;
+  font-size: 0.9rem;
+}
+
+/* Filter container responsive padding */
+@media (max-width: 768px) {
+  .filter-container {
+    padding: 0 0.5rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-container {
+    padding: 0 0.25rem !important;
+  }
+}
+
+/* Responsive filter buttons */
+@media (max-width: 768px) {
+  .orangeOutlinedButton {
+    padding: 8px;
+    margin: 0.25rem;
+    font-size: 0.8rem;
+    min-width: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .orangeOutlinedButton {
+    padding: 6px;
+    margin: 0.2rem;
+    font-size: 0.75rem;
+    min-width: 60px;
+    border-radius: 15px;
+  }
 }
 
 .orangeOutlinedButton:hover,
@@ -54,12 +105,35 @@ body {
 .tasksCard {
   background-color: #ede8e8;
   width: 50%;
+  min-width: 320px;
+  max-width: 800px;
   text-align: center;
   border: 4px solid #282c34;
   border-radius: 20px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
   max-height: 90vh;
+  margin: 0 auto;
+  padding: 1rem;
   /* overflow: scroll; */
+}
+
+/* Responsive design for tasks card */
+@media (max-width: 768px) {
+  .tasksCard {
+    width: 95%;
+    margin: 0.5rem;
+    padding: 0.5rem;
+    max-height: 95vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .tasksCard {
+    width: 98%;
+    margin: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 15px;
+  }
 }
 
 .singleTask {
@@ -76,17 +150,50 @@ body {
   color: #ede8e8;
 }
 
+/* Responsive single task */
+@media (max-width: 768px) {
+  .singleTask {
+    width: 90%;
+    margin: 0.3rem;
+    padding: 1.5%;
+  }
+}
+
+@media (max-width: 480px) {
+  .singleTask {
+    width: 95%;
+    margin: 0.2rem;
+    padding: 1%;
+    border-radius: 15px;
+  }
+}
+
 .taskContent {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .editSection {
   margin-top: 1rem;
   width: 100%;
   text-align: center;
+}
+
+/* Responsive task content */
+@media (max-width: 480px) {
+  .taskContent {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .editSection {
+    margin-top: 0.5rem;
+  }
 }
 .editSection button {
   margin-top: 1.5rem;
@@ -111,6 +218,21 @@ body {
   border: 2px solid #282c34;
   border-radius: 50%;
   cursor: pointer;
+}
+
+/* Responsive task icons */
+@media (max-width: 768px) {
+  .taskIcon {
+    font-size: 1.5rem !important;
+    padding: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .taskIcon {
+    font-size: 1.2rem !important;
+    padding: 4px;
+  }
 }
 
 .taskIcon:hover {
@@ -142,6 +264,21 @@ body {
   cursor: pointer;
 }
 
+/* Responsive AddIcon */
+@media (max-width: 768px) {
+  .AddIcon {
+    font-size: 2.5rem !important;
+    padding: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .AddIcon {
+    font-size: 2rem !important;
+    padding: 4px;
+  }
+}
+
 .AddIcon:hover {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
   transform: scale(1.05);
@@ -160,6 +297,26 @@ body {
   font-weight: bold;
   font-family: "El Messiri", sans-serif;
   padding: 0.5rem;
+}
+
+/* Responsive input field */
+@media (max-width: 768px) {
+  .newTaskInput {
+    width: 75%;
+    height: 1.8rem;
+    font-size: 0.9rem;
+    padding: 0.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .newTaskInput {
+    width: 80%;
+    height: 1.6rem;
+    font-size: 0.8rem;
+    padding: 0.3rem;
+    border-radius: 15px;
+  }
 }
 
 .newTaskInput:focus {

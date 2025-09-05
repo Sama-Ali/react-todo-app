@@ -1,70 +1,89 @@
-# Getting Started with Create React App
+# 📝 React Todo App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern todo application built with React, featuring Arabic language support and a beautiful Material-UI interface.
 
-## Available Scripts
+## ✨ Features
 
-In the project directory, you can run:
+- **Task Management**: Add, edit, delete, and toggle task completion status
+- **Smart Filtering**: Filter tasks by status (All, Waiting, Completed)
+- **Arabic Interface**
+- **Persistent Storage**: Tasks are automatically saved to localStorage
+- **Modern UI**: Beautiful design with Material-UI components
+- **Responsive Design**: Works perfectly on desktop and mobile devices
 
-### `npm start`
+## 🚀 Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **React** - Frontend framework
+- **Material-UI** - UI component library
+- **Context API** - State management
+- **useReducer** - Complex state logic
+- **localStorage** - Data persistence
+- **UUID** - Unique ID generation
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 📦 Installation
 
-### `npm test`
+1. **Clone the repository**
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+2. **Install dependencies**
 
-### `npm run build`
+   ```bash
+   npm install
+   ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+3. **Start the development server**
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+   ```bash
+   npm start
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🏗️ Project Structure
 
-### `npm run eject`
+```
+src/
+├── Contexts/
+│   ├── TaskContext.js      # Task state management
+│   └── SnackbarContext.js  # Notification system
+├── Reducers/
+│   └── todoReducer.js      # State logic with useReducer
+├── Components/
+│   ├── TodoCard.js         # Main todo interface
+│   ├── SingleTask.js       # Individual task component
+│   └── EditTaskModal.js    # Task editing modal
+└── App.js                  # Main application component
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🔧 Key Features Explained
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### State Management
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- Uses React Context API for global state
+- useReducer for complex state logic
+- Custom hooks for clean component code
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Data Persistence
 
-## Learn More
+- Tasks automatically save to localStorage
+- Data persists between browser sessions
+- No backend required
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Arabic Language Support
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Right-to-left text direction
+- Arabic typography with El Messiri font
+- Culturally appropriate UI elements
 
-### Code Splitting
+## 👨‍💻 Author
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+**«Sama Ali Alhelo**
 
-### Analyzing the Bundle Size
+- GitHub: [@Sama-Ali](https://github.com/Sama-Ali)
+- Email: samaali2h@gmail.com
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🙏 Acknowledgments
 
-### Making a Progressive Web App
+- Material-UI for the beautiful component library
+- React for the framework
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+⭐ **Star this repository if you found it helpful!**

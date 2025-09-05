@@ -22,9 +22,13 @@ export default function SnackbarContext({ open, message }) {
             color: "white",
             fontSize: "1rem",
             fontWeight: "bold",
-            textAlign: "right !important",
+            textAlign: "center",
             borderRadius: "1rem",
-            width: "5rem",
+            width: "auto",
+            minWidth: "200px",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
           },
         }}
       />
