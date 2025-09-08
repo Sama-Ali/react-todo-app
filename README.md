@@ -11,6 +11,16 @@ A modern todo application built with React, featuring Arabic language support an
 - **Modern UI**: Beautiful design with Material-UI components
 - **Responsive Design**: Works perfectly on desktop and mobile devices
 
+## 📸 Screenshots
+<img width="1792" height="996" alt="image" src="https://github.com/user-attachments/assets/125925fa-1419-4113-9366-6ca859885dfd" />
+
+<img width="1792" height="997" alt="image" src="https://github.com/user-attachments/assets/485768b1-9ded-42fe-a61b-2465f453d4ee" />
+
+<img width="1792" height="997" alt="image" src="https://github.com/user-attachments/assets/378efdc7-e7e1-4107-9d32-559579eb902a" />
+
+<img width="1777" height="978" alt="image" src="https://github.com/user-attachments/assets/bdae5cee-0ce3-4480-894d-7415d48b018c" />
+
+
 ## 🚀 Tech Stack
 
 - **React** - Frontend framework
