@@ -14,6 +14,8 @@ A modern todo application built with React, featuring Arabic language support an
 ## 📸 Screenshots
 <img width="1792" height="996" alt="image" src="https://github.com/user-attachments/assets/125925fa-1419-4113-9366-6ca859885dfd" />
 
+<img width="531" height="883" alt="image" src="https://github.com/user-attachments/assets/0e3287c9-b6ac-42c7-84f0-1cbaef378f65" />
+
 <img width="1792" height="997" alt="image" src="https://github.com/user-attachments/assets/485768b1-9ded-42fe-a61b-2465f453d4ee" />
 
 <img width="1792" height="997" alt="image" src="https://github.com/user-attachments/assets/378efdc7-e7e1-4107-9d32-559579eb902a" />
